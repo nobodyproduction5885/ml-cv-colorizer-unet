@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "height": 8,
+  "width": 8,
+  "splits": {
+    "train": [
+      {
+        "id": "train_crimson_cyan",
+        "colors": [[220, 20, 60], [0, 180, 220]]
+      },
+      {
+        "id": "train_green_gold",
+        "colors": [[20, 180, 70], [245, 190, 30]]
+      },
+      {
+        "id": "train_blue_orange",
+        "colors": [[30, 70, 220], [240, 110, 20]]
+      },
+      {
+        "id": "train_violet_lime",
+        "colors": [[140, 40, 200], [150, 220, 30]]
+      }
+    ],
+    "val": [
+      {
+        "id": "val_magenta_teal",
+        "colors": [[210, 40, 150], [20, 160, 150]]
+      },
+      {
+        "id": "val_navy_yellow",
+        "colors": [[20, 40, 130], [245, 220, 40]]
+      }
+    ],
+    "test": [
+      {
+        "id": "test_red_blue",
+        "colors": [[200, 30, 30], [30, 90, 210]]
+      },
+      {
+        "id": "test_green_purple",
+        "colors": [[30, 170, 80], [130, 40, 170]]
+      }
+    ]
+  }
+}

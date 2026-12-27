@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-colorizer-baseline"
+version = "0.1.0a0"
+description = "Pre-alpha grayscale-to-RGB PyTorch research baseline"
+readme = "README.md"
+requires-python = "==3.12.*"
+dynamic = ["dependencies"]
+
+[project.scripts]
+image-colorizer = "image_colorizer.cli:main"
+
+[tool.setuptools]
+py-modules = ["dataset"]
+
+[tool.setuptools.package-data]
+image_colorizer = ["default_config.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["image_colorizer*", "model_parts*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [
+  "data",
+  "models",
+]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "W",
+  "B",
+  "PIE",
+  "RUF",
+  "C4",
+]
+ignore = [
+  "E203",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dataset", "image_colorizer", "model_parts"]
+combine-as-imports = true
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_return_any = true
+warn_unused_configs = true
+explicit_package_bases = true
+exclude = [
+  "^data/",
+  "^models/",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = [
+  "tests/*",
+  "docs/*",
+  "data/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
