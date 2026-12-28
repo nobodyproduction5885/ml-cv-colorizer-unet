@@ -13,3 +13,7 @@ Reports about the current default branch are useful for this source edition. No 
 The baseline requires Python 3.12. Training data and learned weights are separate inputs. Predicted colors are estimates.
 
 Use an isolated copy for evaluation. Inspect installation scripts and dependencies before enabling them. Keep local listeners on loopback unless you have reviewed authentication and network access. Protect backups independently from the checkout.
+
+## Image processing
+
+Keep Pillow up to date. Use trusted samples for local tests. Avoid passing user input to Pillow’s `ImageMath` evaluators. Isolate any workflow that accepts external images and apply file size, pixel count and processing time limits before using it with real data.
